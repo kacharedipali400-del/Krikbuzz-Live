@@ -45,8 +45,8 @@ public class BallSimulator {
         }
     }
 
-    // Generate one ball every 10 seconds
-    @Scheduled(fixedRate = 10000)
+    // Generate one ball every 3 seconds
+    @Scheduled(fixedRate = 3000)
     public void generateBall() {
 
         var match = matchRepository.findById(1L).orElse(null);
@@ -86,10 +86,8 @@ public class BallSimulator {
 
         liveWebSocketHandler.broadcast(savedBall);
 
-        // Generate commentary in the background
         aiCommentaryService.generateCommentary(savedBall);
 
-        // Score predictions after every completed over
         if (ballNumber % 6 == 0) {
             predictionScoringService.scoreCompletedOver(
                     1L, 1, (ballNumber / 6) - 1
